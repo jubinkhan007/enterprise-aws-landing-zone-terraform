@@ -1,0 +1,28 @@
+version: 3
+projects:
+- name: org-management
+  dir: org-management
+  autoplan:
+    when_modified: ["*.tf", "../modules/**"]
+    enabled: true
+- name: network
+  dir: network
+  autoplan:
+    when_modified: ["*.tf", "../modules/**"]
+    enabled: true
+- name: security
+  dir: security
+  autoplan:
+    when_modified: ["*.tf", "../modules/**"]
+    enabled: true
+
+workflows:
+  default:
+    plan:
+      steps:
+      - init
+      - plan:
+          extra_args: ["-lock=true"]
+    apply:
+      steps:
+      - apply
